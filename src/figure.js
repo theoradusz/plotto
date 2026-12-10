@@ -20,11 +20,11 @@ const SHRINK_STEP = 0.05; // a format with "shrink" tries the legend and info te
 const ROOM_TOLERANCE = 0.2;
 const MIN_SHAPE = 0.3; // a panel flatter than this (height / width) gets nothing from more width: it does not count // it keeps the largest text whose panel area is at most this share below the best layout
 
-// options: document (the browser or jsdom), width (lay out at this width), domains and hidden (keep a view after a resize).
+// options: document (the browser or jsdom), width (lay out at this width: a reflow plot only), domains and hidden (keep a view after a resize).
 export function figure(spec, { document: doc = globalThis.document, width, domains, hidden = new Set() } = {}) {
   const ns = normalize(spec);
   const theme = ns.theme;
-  const W = Math.round(width ?? theme.width);
+  const W = Math.round((theme.reflow && width) || theme.width);
   const reflowed = width && theme.reflow && !theme.fixedHeight;
   let H = reflowed ? Math.max(MIN_HEIGHT, Math.round((W * theme.height) / theme.width)) : theme.height;
   if (theme.legend === "right" && W < NARROW) theme.legend = "bottom";
