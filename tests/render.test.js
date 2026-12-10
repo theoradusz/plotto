@@ -103,6 +103,11 @@ test("a reflowed figure keeps the text size and changes the width", () => {
   assert.equal(size(a), size(b));
 });
 
+test("a fixed size keeps its width at any element width", () => {
+  assert.equal(figure(base.line().theme("pastel", { width: 600 }), { document, width: 1100 }).W, 600);
+  assert.equal(figure(base.line().theme("pastel", { format: "report" }), { document, width: 1100 }).W, 640);
+});
+
 test("a narrow figure moves the legend to the bottom", () => {
   assert.equal(figure(base.line(), { document, width: 400 }).legend.horizontal, true);
   assert.equal(figure(base.line(), { document, width: 900 }).legend.horizontal, false);

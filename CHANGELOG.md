@@ -6,6 +6,10 @@ Write each change under "Unreleased". `scripts/release.sh` moves them to the new
 
 ## Unreleased
 
+### Fixed
+
+- In a notebook or a web page, `theme(width=)` and the `report` and `slide` formats keep their width. Before, the plot took the width of the cell.
+
 ## 0.7.0 – 2026-11-19
 
 ### Added

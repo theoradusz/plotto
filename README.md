@@ -109,6 +109,7 @@ The table is a card on the right of the plot, or below it. A plot narrower than 
 ### Notebook
 
 - A plot shows at the width of the cell. The text keeps its size, and the height follows the aspect ratio of the format.
+- `p.theme(width=600)` fixes the width. The height then follows the aspect ratio of the format, unless `height=` is also set. A narrower cell scales the plot down. `p.theme(height=300)` alone fixes the height and keeps the cell width.
 - `.interactive()` adds zoom, pan, hover and the legend toggle.
 - The hover follows the plot type:
   - lines and areas: every series at the nearest x, or only the series under the pointer when there are more than 6;
